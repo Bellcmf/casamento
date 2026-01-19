@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Casamento - PeD</title>
+    <link href="https://fonts.googleapis.com/css?family=Great%20Vibes%3Ai%2Cbi%2C700%2C400&amp;display=swap" rel="stylesheet" nonce="">
+    <link href="https://fonts.googleapis.com/css?family=Roboto:300,400,500,700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css?family=Comfortaa:300,400,700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,100;0,300;0,400;0,700;0,900;1,100;1,300;1,400;1,700;1,900&family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            margin: 0;
+            padding: 40px 16px;
+            background-color: #ede9e5;
+            font-family: 'Montserrat', sans-serif;
+            color: #5a4a42;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            overflow-x: hidden;
+            padding-top: 100px; /* Espaço para o cabeçalho fixo */
+        }
+         /* CABEÇALHO FIXO */
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 80px;
+            background: #ffffff;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+            z-index: 998;
+            display: flex;
+            align-items: center;
+            padding: 0 20px;
+            transition: transform 0.3s ease;
+        }
+
+        .header-logo {
+            width: 50px;
+            height: 50px;
+            margin-left: 60px; /* Espaço para o botão hambúrguer */
+        }
+
+        .header-logo img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        h1 {
+            font-family: Great Vibes, cursive;
+            font-size: 4.2rem;
+            font-weight: 300;
+            margin-bottom: 6px;
+        }
+
+        h4 {
+            font-family: Comfortaa, sans-serif;
+            font-size: 0.85rem;
+            letter-spacing: 3px;
+            font-weight: 300;
+            text-transform: uppercase;
+            margin-bottom: 40px;
+            color: #8b7a70;
+        }
+
+        .pessoas {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 30px;
+        }
+
+        .menu-toggle {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            z-index: 1001;
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 8px;
+            width: 44px;
+            height: 44px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .menu-toggle svg {
+            width: 28px;
+            height: 28px;
+            stroke: #5a4a42;
+            transition: opacity 0.3s ease, transform 0.3s ease;
+        }
+
+        .menu-toggle.active svg {
+            opacity: 0;
+            transform: rotate(90deg);
+            position: absolute;
+        }
+
+        .sidebar {
+            position: fixed;
+            left: -280px;
+            top: 0;
+            width: 280px;
+            height: 100vh;
+            background: #ffffff;
+            box-shadow: 2px 0 10px rgba(0, 0, 0, 0.1);
+            transition: left 0.3s ease;
+            z-index: 999;
+            overflow-y: auto;
+            padding-top: 100px;
+        }
+
+        .sidebar.active {
+            left: 0;
+        }
+
+        .sidebar nav ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .sidebar nav a {
+            display: block;
+            padding: 16px 24px;
+            color: #5a4a42;
+            text-decoration: none;
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+            border-bottom: 1px solid #f0ebe7;
+            transition: background 0.2s;
+        }
+
+        .sidebar nav a:hover {
+            background: #ede9e5;
+        }
+
+        .close-sidebar {
+            display: none;
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 28px;
+            color: #5a4a42;
+        }
+        
+        .overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.5);
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.3s ease;
+            z-index: 997;
+        }
+
+        .overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .sidebar.active .close-sidebar {
+            display: block;
+        }
+
+        @media (max-width: 768px) {
+            .menu-toggle {
+                display: block;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="overlay" id="overlay">
+    </div>
+
+    <div class="header">
+        <div class="header-logo">
+            <img src="src/monograma.png" alt="logo">
+        </div>
+        <div class="header-text" style="margin-left: 20px;">
+            <h2 style="font-family: Comfortaa; font-size: 1.8rem; font-weight: 400; color: #5a4a42;">Casamento P&D</h2>
+        </div>
+    </div>
+
+    <button class="menu-toggle" id="menuToggle">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+            <path d="M3 6h18M3 12h18M3 18h18" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+    </button>
+
+    <div class="sidebar" id="sidebar">
+        <button class="close-sidebar" id="closeSidebar">✕</button>
+        <nav>
+            <ul>
+                <li><a href="nossa-historia.html">NOSSA HISTÓRIA</a></li>
+                <li><a href="casamento.html">CASAMENTO</a></li>
+                <li><a href="dicas.html">DICAS</a></li>
+                <!-- <li><a href="estamos-casados.html">ESTAMOS CASADOS</a></li> -->
+            </ul>
+        </nav>
+    </div>
+
+    <div class="container">
+        <p style="font-family: 'Great Vibes', sans-serif; font-size: 4.5rem; color: #5a4a42; text-align: center; margin-top: 60px; margin-bottom: 0px;">
+            Casamento
+        </p>
+    </div>
+
+    <div style="width: 100vw; margin-left: calc(-50vw + 50%); margin-top: 60px; margin-bottom: 60px; border-top: 1px dotted rgba(90, 74, 66, 0.15);"></div>
+
+    <div class="">
+        <p style="font-family: 'Great Vibes', sans-serif; font-size: 3.5rem; color: #5a4a42; text-align: left; margin-top: 20px; margin-bottom: 30px; padding-left: 70px;">
+            Madrinhas
+        </p>
+    </div>
+
+    <div class="pessoas" style="padding: 0 20px;">
+        <div class="pessoa">
+            <p style="text-align: center;"><img src="src/dinda1.jpg" alt="foto" width="200" style="border-radius: 25px;"><br><strong>Maria Joaquina<br></strong>Ela significa muito para nós e esteve conosco nos momentos mais difíceis.</p>
+        </div>
+        <div class="pessoa">
+            <p style="text-align: center;"><img src="src/dinda2.jpg" alt="foto" width="200" style="border-radius: 25px;"><br><strong>Carminha</strong><br>Foi peça chave no dia do pedido de namoro.</p>
+        </div>
+        <div class="pessoa">
+            <p style="text-align: center;"><img src="src/dinda3.jpg" alt="foto" width="200" style="border-radius: 25px;"><br><strong>Marília Mendonça</strong><br>Cantou a nossa música quando nos conhecemos.</p>
+        </div>
+        <div class="pessoa">
+            <p style="text-align: center;"><img src="src/dinda4.jpg" alt="foto" width="200" style="border-radius: 25px;"><br><strong>Michelle Obama</strong><br>Chegou recentemente mas tem sido uma inspiração para nós.</p>
+        </div>
+    </div>
+
+    <div style="width: 100vw; margin-left: calc(-50vw + 50%); margin-top: 60px; margin-bottom: 60px; border-top: 1px dotted rgba(90, 74, 66, 0.15);"></div>
+        
+    <div class="">
+        <p style="font-family: 'Great Vibes', sans-serif; font-size: 3.5rem; color: #5a4a42; text-align: left; margin-top: 20px; margin-bottom: 30px; padding-left: 70px;">
+            Padrinhos
+        </p>
+    </div>
+
+    <div class="pessoas" style="padding: 0 20px; margin-bottom: 80px;">
+        <div class="pessoa">
+            <p style="text-align: center;"><img src="src/dindo1.jpg" alt="foto" width="200" style="border-radius: 25px;"><br><strong>Seu Madruga<br></strong>Nos ensinou o valor da família e do amor incondicional.</p>
+        </div>
+        <div class="pessoa">
+            <p style="text-align: center;"><img src="src/dindo2.jpg" alt="foto" width="200" style="border-radius: 25px;"><br><strong>Otaviano Costa</strong><br>Nos fez rir em todos os momentos difíceis.</p>
+        </div>
+        <div class="pessoa">
+            <p style="text-align: center;"><img src="src/dindo3.jpg" alt="foto" width="200" style="border-radius: 25px;"><br><strong>Pelé</strong><br>Grande amigo, exemplo de superação e sucesso.</p>
+        </div>
+        <div class="pessoa">
+            <p style="text-align: center;"><img src="src/dindo4.jpg" alt="foto" width="200" style="border-radius: 25px;"><br><strong>Luan Santana</strong><br>Nos mostrou a importância da paixão pelo que fazemos.</p>
+        </div>
+    </div>
+
+    <div style="width: 100vw; margin-left: calc(-50vw + 50%); margin-top: 60px; margin-bottom: 60px; border-top: 1px dotted rgba(90, 74, 66, 0.15);"></div>
+
+    <div class="">
+        <p style="font-family: 'Great Vibes', sans-serif; font-size: 3.5rem; color: #5a4a42; text-align: left; margin-top: 20px; margin-bottom: 30px; padding-left: 70px;">
+            Outras participações importantes
+        </p>
+    </div>
+
+    <div class="pessoas" style="padding: 0 20px; margin-bottom: 80px; align-items: center;">
+        <div class="pessoa">
+            <p style="text-align: center;"><img src="src/sergio.PNG" alt="foto" width="200" style="border-radius: 25px;"><br><strong>Pe. Sérgio Lúcio<br></strong>Celebrante</p>
+        </div>
+        <div class="pessoa">
+            <p style="text-align: center;"><img src="src/dog.jpg" alt="foto" width="200" style="border-radius: 25px;"><br><strong>Luna</strong><br>Daminha</p>
+        </div>
+    </div>
+
+    <div style="width: 100vw; margin-left: calc(-50vw + 50%); margin-top: 60px; margin-bottom: 60px; border-top: 1px dotted rgba(90, 74, 66, 0.15);"></div>
+
+    <div class="cerimonia" style="align-items: center;">
+        <p style="font-family: 'Great Vibes', sans-serif; font-size: 3.5rem; color: #5a4a42; text-align: left; margin-top: 20px; margin-bottom: 30px; padding-left: 70px;">
+            Local da Cerimônia
+        </p>
+        <p style="font-family: 'Comfortaa'; font-size: 1.2rem; color: #5a4a42; text-align: left; margin-top: 0px; margin-bottom: 30px; padding-left: 70px; max-width: 800px;">
+            <strong>Santuário Nossa Senhora de Fátima</strong><br>
+            Rua Capitão Esron de Menezes, nº 1648, Bairro Areal - Porto Velho/RO<br>
+            Concentração às 16h<br>
+            Início da cerimônia às 17h
+        </p>
+        <a id="mapLink" target="_blank" style=" margin-left: 70px; display: inline-block; padding: 14px 28px; background: #5a4a42; color: #ffffff; text-decoration: none; border-radius: 6px; font-size: 0.85rem; letter-spacing: 1px; text-transform: uppercase;"> Abrir no mapa
+        </a>
+            <div class="cerimonia-foto">
+                <img src="src/aquarela.jpeg" width="400" style="border-radius: 25px;" alt="igreja">
+            </div>
+    </div>
+   
+
+    <script>
+        const menuToggle = document.getElementById('menuToggle');
+        const sidebar = document.getElementById('sidebar');
+        const closeSidebar = document.getElementById('closeSidebar');
+        const overlay = document.getElementById('overlay');
+
+        menuToggle.addEventListener('click', () => {
+            sidebar.classList.add('active');
+            menuToggle.classList.add('active');
+            overlay.classList.add('active');
+        });
+        closeSidebar.addEventListener('click', () => {
+            sidebar.classList.remove('active');
+            menuToggle.classList.remove('active');
+            overlay.classList.remove('active');
+        });
+        
+        overlay.addEventListener('click', () => {
+            sidebar.classList.remove('active');
+            menuToggle.classList.remove('active');
+            overlay.classList.remove('active');
+        });
+        
+        sidebar.addEventListener('click', (e) => {
+            if (e.target.tagName === 'A') {
+                sidebar.classList.remove('active');
+                menuToggle.classList.remove('active');
+                overlay.classList.remove('active');
+            }
+        });
+
+        let ultimaPosicao = 0;
+        const header = document.querySelector('.header');
+
+        window.addEventListener('scroll', () => {
+            const posicaoAtual = window.scrollY;
+
+            if (posicaoAtual > ultimaPosicao) {
+                // Rolando para baixo - esconde o header
+                header.style.transform = 'translateY(-100%)';
+            } else {
+                // Rolando para cima - mostra o header
+                header.style.transform = 'translateY(0)';
+            }
+
+            ultimaPosicao = posicaoAtual;
+        });
+
+        (function () {
+        const isApple = /iPhone|iPad|Macintosh/i.test(navigator.userAgent);
+
+        const appleMaps =
+            "https://maps.apple.com/place?place-id=I2E5ECA389717DE49";
+
+        const googleMaps =
+            "https://www.google.com/maps/search/?api=1&query=-8.772241573147527,-63.90103742480278";
+
+        document.getElementById("mapLink").href =
+            isApple ? appleMaps : googleMaps;
+        })();
+    </script>
+
+</body>
+</html>
